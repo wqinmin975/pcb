@@ -88,7 +88,8 @@ paper.
   the public, commercial, or not-for-profit sectors.
 * **Competing interests:** the authors declare none.
 * **CRediT authorship contribution statement:** included in the manuscript.
-* **Authors:** Qinmin Wang, Zixin Wang, Hongyuan Wang, Zongzhong Wang (corresponding).
+* **Authors:** Qinmin Wang, Zixin Wang, Jie Peng, Hongyuan Wang, Zongzhong Wang
+  (corresponding).
 * **Corresponding author:** Zongzhong Wang, School of Electromechanical Engineering,
   Guangdong University of Technology, Guangzhou, China — wangzz@gdut.edu.cn.
 
