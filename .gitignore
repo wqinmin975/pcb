@@ -59,3 +59,5 @@ node_modules/
 .vscode/
 .idea/
 
+!paper/solderbench_softwarex_draft_v21.pdf
+!paper/solderbench_softwarex_draft_v21_trackchanges.pdf

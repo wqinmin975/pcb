@@ -1,0 +1,518 @@
+\documentclass[3p]{elsarticle}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL solderbench_softwarex_draft.tex       Thu Oct 15 15:09:04 2026
+%DIF ADD solderbench_softwarex_draft_v21.tex   Sun Nov 15 10:46:06 2026
+\usepackage{times}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+%DIF 7a7
+\usepackage{amssymb}
+ %DIF > 
+%DIF -------
+\usepackage{xurl}
+\def\UrlBreaks{\do\/\do\.\do\-}
+\usepackage[pdfencoding=auto]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}[1][]{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}[1][]{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+\lstset{extendedchars=\true,inputencoding=utf8}
+
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\setlength{\emergencystretch}{4em}
+\begin{frontmatter}
+\title{Solderbench: An open-source synthetic benchmark for PCB solder-joint defect inspection algorithm development}
+\author[1]{Qinmin Wang\fnref{fn1}}
+\author[2]{Zixin Wang\fnref{fn2}}
+\author[1]{Hongyuan Wang}
+\author[3]{Zongzhong Wang\corref{cor1}}
+\address[1]{School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China}
+\address[2]{School of Electronic and Communication Engineering, Tianjin Normal University, Tianjin, China}
+\address[3]{School of Electromechanical Engineering, Guangdong University of Technology, Guangzhou, China}
+\cortext[cor1]{Corresponding author at School of Electromechanical Engineering, Guangdong University of Technology, Guangzhou, China. E-mail: wangzz@gdut.edu.cn}
+\fntext[fn1]{E-mail: wangqinmin@gdust.edu.cn}
+\fntext[fn2]{E-mail: 396514839@qq.com}
+\begin{abstract}
+Automated optical inspection (AOI) of solder joints is a critical quality-control step in printed circuit board (PCB) assembly, and three-dimensional (3D) point-cloud inspection is increasingly adopted because solder quality is essentially a volumetric property. However, publicly available 3D solder-joint datasets are essentially nonexistent: industrial scan data are proprietary, so new inspection algorithms are difficult to compare fairly. We present Solderbench, an open-source, pure-Python synthetic benchmark for developing and evaluating 3D solder-joint defect inspection algorithms. Solderbench provides (i) a parametric point-cloud generator that simulates five joint classes (good, insufficient, excessive, bridging, and collapse) with more than fifteen controllable parameters and \mbox{seed-level}, point-wise reproducibility; (ii) a seven-dimensional geometric feature extractor; (iii) six baseline classifiers, including the original rule-based S3DA volume-threshold algorithm\DIFaddbegin \DIFadd{, which is reported as a }\emph{\DIFadd{partial-task}} \DIFadd{baseline because the published rule can emit only three of the five labels}\DIFaddend ; and (iv) automated comparison and ablation runners that export CSV, LaTeX, and figure artifacts. On a 1250-sample benchmark (seed 42), a random forest reaches 0.9440 accuracy and 0.9439 macro-$F_1$; multi-seed repeated experiments (five independent seeds) yield a mean test accuracy of $0.9531 \pm 0.0115$ for the random forest. Feature ablation identifies height variance as the most informative descriptor. \DIFdelbegin \DIFdel{Synthetic results }\DIFdelend \DIFaddbegin \DIFadd{Solderbench is deliberately an }\emph{\DIFadd{interpolation}} \DIFadd{benchmark: it supports comparison of methods inside the generator's parameter distributions under a controlled, reproducible protocol, and its numbers are not evidence of generalization to unseen geometric parameter ranges or to production scans. Synthetic results therefore }\DIFaddend serve as a controlled \DIFdelbegin \DIFdel{, reproducible }\DIFdelend proxy for algorithm development, \DIFdelbegin \DIFdel{yet }\DIFdelend \DIFaddbegin \DIFadd{whereas }\DIFaddend final validation must be performed \DIFdelbegin \DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{on }\DIFaddend real-world production scan data.
+\end{abstract}
+\begin{keyword}
+solder joint inspection; automated optical inspection; 3D point cloud; synthetic benchmark; defect classification; reproducible evaluation; PCB; synthetic dataset
+\end{keyword}
+\end{frontmatter}
+\section{Required metadata}
+% C2/C3/C8 filled: GitHub = https://github.com/wqinmin975/pcb ; Zenodo concept DOI = 10.5281/zenodo.22959192 (resolves to the latest release, v0.1.3).
+\begin{table}[htbp]
+\centering
+\caption{Code metadata (mandatory).}
+\begin{tabular}{lp{0.40\linewidth}p{0.46\linewidth}}
+\toprule
+\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Value} \\
+\midrule
+C1 & Current code version & v0.1.3 \\
+C2 & Permanent link to code/repository used for this code version & \url{https://github.com/wqinmin975/pcb} \\
+C3 & Permanent link to reproducible capsule & \url{https://doi.org/10.5281/zenodo.22959192} (concept DOI, resolves to the latest release; v0.1.1 version DOI: \url{https://doi.org/10.5281/zenodo.22959193}) \\
+C4 & Legal code license & MIT License \\
+C5 & Code versioning system used & git \\
+C6 & Software code languages, tools, and services used & Python ($\ge$ 3.8) \\
+C7 & Compilation requirements, operating environments and dependencies & NumPy, SciPy, pandas, scikit-learn, and Matplotlib; OS-independent (no compilation, no GPU required) \\
+C8 & Link to developer documentation/manual & \url{https://github.com/wqinmin975/pcb\#readme} \\
+C9 & Support email for questions & wangzz@gdut.edu.cn \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Motivation and significance}
+Surface-mount technology (SMT) dominates modern printed-circuit-board (PCB) assembly, and solder-joint quality largely determines product reliability. AOI is the standard quality-control step on SMT lines \cite{ref1,ref2,ref3}; classical 2D AOI and deep-learning 2D detectors \cite{ref4} on public datasets such as DeepPCB \cite{ref5} are mature, yet inspection is increasingly moving to 3D because solder quality is fundamentally volumetric \cite{ref6,ref7}. General 3D deep learning (PointNet/PointNet++ \cite{ref8,ref9}, Open3D \cite{ref10}) has advanced, but 3D solder-joint research remains hampered by the absence of public data: existing public PCB datasets are almost entirely 2D \cite{ref5}, and the few 3D studies rely on private, non-public in-house point-cloud datasets \cite{ref6,ref7}, so algorithms cannot be compared fairly or reproduced. Solderbench closes this gap synthetically, simulating solder-joint point clouds from a parametric geometric model whose parameters (nominal joint size, noise, defect strength, bridging distance, collapse depth) are physically interpretable and user-controllable; synthetic generation yields costless labeled data of arbitrary size, deliberate control of class difficulty and sensor noise, and seed-level reproducibility.
+\section{Software description}
+\subsection{Software architecture}
+\DIFaddbegin \label{sec:arch}
+\DIFaddend Solderbench is a pure-Python package (about 1,000 source lines) with five feed-forward modules behind one public API: \texttt{generator.py} (parametric simulator), \texttt{features.py} (seven descriptors), \texttt{baselines.py} (six classifiers), \texttt{evaluate.py} (\texttt{run\_comparison}/\texttt{run\_ablation} runners exporting CSV, Booktabs-style LaTeX tables, and figures), and \texttt{data.py} (\texttt{load\_dataset()}, the real-camera integration point). Stages exchange NumPy arrays and pandas DataFrames, so any stage is replaceable; synthetic clouds swap for segmented real scans at \texttt{load\_dataset()} without downstream changes. The package ships a \DIFdelbegin \DIFdel{15-test }\DIFdelend \DIFaddbegin \DIFadd{17-test }\DIFaddend suite (shape and class-balance checks, same-seed reproducibility, feature validity \DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{including }\DIFaddend a Welch $t$-test that insufficient-solder volumes are significantly smaller, \DIFdelbegin \DIFdel{and }\DIFdelend fit-and-predict smoke tests \DIFaddbegin \DIFadd{for all six baselines, and checks that the S3DA rule uses no class labels, is deterministic, and never emits the bridging or collapse labels}\DIFaddend ), a \texttt{pyproject.toml}, and a \texttt{codemeta.json}; dependencies are only NumPy, SciPy, pandas, scikit-learn, and Matplotlib \cite{ref14,ref15,ref16,ref17}. All results use the versions pinned in \texttt{requirements.txt} (scikit-learn 1.9.0, NumPy 2.5.2, pandas 3.0.6, SciPy 1.18.0, Matplotlib 3.11.1; Python 3.13); the benchmark is fully deterministic from seed 42, so \texttt{python examples/run\_benchmark.py} regenerates every table and figure. \textbf{Note on real-world input:} \texttt{load\_dataset()} provides a software hook for external real-world point-cloud input. Real-world data acquisition, joint segmentation and pre-processing functions are \emph{not} implemented within this package; users must supply pre-segmented solder-joint point clouds (or their own \texttt{X, y} feature matrix) at this hook, after which every downstream experiment runs unchanged.
+\subsection{Software functionalities}
+\textbf{Generation. }SolderJointGenerator simulates five SMT defect classes \cite{ref6,ref7}: good, insufficient (shrunk ellipsoid, 0.55--0.85 of nominal), excessive (inflated ellipsoid, mean inflation 1.3, plus a bump), bridging (small center-to-center distance plus a strip), and collapse (random top dent). Over fifteen parameters control $n_{\mathrm{points}}$, noise, and the shrinkage, inflation, bridging, and collapse ranges; class ranges deliberately overlap so no classifier is perfect, and difficulty is tuned by widening or narrowing them. \textbf{Table~\ref{tab:params}} lists all generator parameters with their defaults and physical meaning\DIFaddbegin \DIFadd{; }\textbf{\DIFadd{Algorithm~1}} \DIFadd{states the construction of every class, the noise injection and the voxel-volume computation step by step}\DIFaddend .
+
+\begin{table}[htbp]
+\centering
+\caption{Configurable parameters of \texttt{SolderJointGenerator} (defaults used for every reported result; all spatial quantities in mm).}
+\label{tab:params}
+\renewcommand{\arraystretch}{1.12}
+{\small
+\begin{tabular}{@{}p{0.28\linewidth}p{0.11\linewidth}p{0.55\linewidth}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Default} & \textbf{Physical meaning} \\
+\midrule
+\texttt{n\_points} & 1500 & fixed point count per cloud (simulates scanner resolution) \\
+\texttt{noise} & 0.005 & Gaussian sensor-noise std.\ $\sigma$ (mm) \\
+\texttt{base\_radius} & 0.12 & nominal joint horizontal radius $a$ (mm) \\
+\texttt{base\_height} & 0.10 & nominal joint height $c$ (mm) \\
+\texttt{good\_scale\_std} & 0.09 & relative size variation of good joints \\
+\addlinespace
+\texttt{insufficient\_scale\_range} & (0.55, 0.85) & shrink factor of insufficient joints (overlaps good lower tail) \\
+\addlinespace
+\texttt{excess\_scale\_mean} & 1.30 & mean inflation factor of excessive joints \\
+\texttt{excess\_scale\_std} & 0.12 & inflation variation (overlaps good upper tail) \\
+\texttt{excess\_bump\_range} & (150, 350) & \# extra points forming the excessive bump \\
+\addlinespace
+\texttt{normal\_dist\_mean} & 0.65 & mean centre-to-centre spacing, non-bridging (mm) \\
+\texttt{normal\_dist\_std} & 0.07 & spacing variation (mm) \\
+\texttt{bridge\_dist\_mean} & 0.34 & mean spacing for bridging joints (abnormally small, mm) \\
+\texttt{bridge\_dist\_std} & 0.06 & bridging spacing variation (mm) \\
+\texttt{bridge\_points\_range} & (80, 180) & \# points forming the solder bridge \\
+\addlinespace
+\texttt{collapse\_depth\_range} & (0.28, 0.50) & dent depth as fraction of joint height \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\DIFaddbegin \begin{center}
+\DIFadd{\fbox{\begin{minipage}{0.965\linewidth}
+\small
+\textbf{Algorithm 1.} Construction of one synthetic cloud and its voxel-count volume
+(\texttt{simulate\_sample}, \texttt{extract\_features}).\\[2pt]
+\rule{\linewidth}{0.4pt}\\[1pt]
+\textbf{Input:} class $k$ (good, insufficient, excessive, bridging or collapse); parameters of Table~\ref{tab:params}; sample seed\\
+\textbf{Output:} cloud $\mathcal{P}=\{p_i\}_{i=1}^{n}$, $p_i\in\mathbb{R}^{3}$ (mm); neighbour distance $d$; volume \texttt{vol}\\[3pt]
+\textbf{1}~~size jitter: $s\sim\mathcal{N}(1,\sigma_{\mathrm{good}}^{2})$; $a\leftarrow r_{0}s$; $c\leftarrow h_{0}s$; $d\sim\mathcal{N}(d_{\mathrm{norm}},\sigma_{\mathrm{norm}}^{2})$\\
+\textbf{2}~~half ellipsoid, volume-uniform inside: for $i=1..n$ draw $u_i\sim\mathcal{N}(0,I_{3})$, $u_i\leftarrow u_i/\lVert u_i\rVert$, $\rho_i\sim\mathcal{U}(0,1)^{1/3}$;\\
+\hspace*{1.6em}$p_i\leftarrow(a\,u_{i1},\ a\,u_{i2},\ \lvert c\,u_{i3}\rvert)$ \hfill$\triangleright$ $\lvert\cdot\rvert$ keeps the upper half ($z\ge0$)\\
+\textbf{3}~~class-specific deformation:\\
+\hspace*{1.6em}insufficient: $s'\sim\mathcal{U}(0.55,0.85)$; $a\leftarrow a s'$; $c\leftarrow c\,s'\,\mathcal{U}(0.8,1)$; re-run step 2\\
+\hspace*{1.6em}excessive: $s''\sim\mathcal{N}(1.30,0.12^{2})$; $a\leftarrow a s''$; $c\leftarrow h_{0}\,(s''+\mathcal{N}(0.25,0.08^{2}))$; re-run step 2, then append\\
+\hspace*{3.4em}$n_{b}\sim\mathcal{U}\{150,\ldots,350\}$ bump points $q_j\sim\mathcal{N}\bigl((0.5a,0,0.75c),\mathrm{diag}(0.3a,0.3a,0.2c)\bigr)$, $q_{j3}\leftarrow\max(0,q_{j3})$\\
+\hspace*{1.6em}bridging: $d\sim\mathcal{N}(0.34,0.06^{2})$; append $n_{b}\sim\mathcal{U}\{80,\ldots,180\}$ bridge points\\
+\hspace*{3.4em}$q_j=(t_j d,\ \mathcal{N}(0,0.02^{2}),\ \max(0,\mathcal{N}(0.35c,0.01c^{2})))$, $t_j\sim\mathcal{U}(0.3,1)$ \hfill$\triangleright$ bridge toward the neighbour\\
+\hspace*{1.6em}collapse: dent centre $(o_x,o_y)\sim\mathcal{U}(-0.3a,0.3a)^{2}$; depth $\delta\leftarrow c\,\mathcal{U}(0.28,0.50)$; for each $p_i$\\
+\hspace*{3.4em}$r_i\leftarrow\lVert(p_{i1},p_{i2})-(o_x,o_y)\rVert$;\ \ $p_{i3}\leftarrow\max\bigl(0,\ p_{i3}-\delta\,e^{-(r_i/0.35a)^{2}}\,p_{i3}/c\bigr)$ \hfill$\triangleright$ Gaussian dent\\
+\textbf{4}~~sensor noise: $p_i\leftarrow p_i+\mathcal{N}(0,\sigma^{2}I_{3})$ and $p_{i3}\leftarrow\max(0,p_{i3})$ for all $i$\\
+\textbf{5}~~fixed point count: if $\lvert\mathcal{P}\rvert>n$, keep a random subset of $n$ points (without replacement)\\
+\textbf{6}~~voxel volume: $V\leftarrow\bigl\lvert\{(\lfloor p_i/\delta_{\mathrm{vox}}\rfloor)\}\bigr\rvert\,\delta_{\mathrm{vox}}^{3}$ with $\delta_{\mathrm{vox}}=0.01$~mm \hfill$\triangleright$ unique occupied voxels\\
+\textbf{7}~~return $\mathcal{P}$, $d$, $V$
+\end{minipage}}
+}\end{center}
+
+\DIFaddend \textbf{Features. }extract\_features returns seven descriptors (Table~\ref{tab:feat}): \texttt{vol} (voxel volume), \texttt{max\_h}, \texttt{h\_var}, \texttt{area}, \texttt{vol\_area\_ratio}, \texttt{convex\_vol\_ratio} (irregularity), and \texttt{min\_dist} (bridging exposure).
+\begin{table}[htbp]
+\centering
+\caption{The seven geometric descriptors returned by \texttt{extract\_features}, their definitions, physical meaning, and computation. All coordinates are in millimetres (mm); the voxel edge is $\delta = 0.01$ mm.}
+\label{tab:feat}
+{\small
+\begin{tabular}{llp{0.17\linewidth}p{0.29\linewidth}}
+\toprule
+\textbf{Feature} & \textbf{Definition} & \textbf{Physical meaning} & \textbf{Computation (units)} \\
+\midrule
+\texttt{vol} & $N_{\mathrm{vox}}\delta^{3}$ & total solder volume & unique occupied voxels at $\delta{=}0.01$ mm; mm$^{3}$ \\
+\texttt{max\_h} & $\max_i z_i$ & joint height & mm \\
+\texttt{h\_var} & $\mathrm{Var}(z)$ & height spread (dent / bump) & mm$^{2}$ \\
+\texttt{area} & $\mathrm{Surf}(\mathrm{Conv}(\mathcal{P}))$ & joint surface extent & convex-hull area, mm$^{2}$ \\
+\texttt{vol\_area\_ratio} & vol / area & compactness & dimensionless \\
+\texttt{convex\_vol\_ratio} & vol / $\mathrm{Vol}(\mathrm{Conv}(\mathcal{P}))$ & irregularity (voids / dents) & dimensionless ($\le 1$) \\
+\texttt{min\_dist} & $\min_{j\ne i}\lVert c_i-c_j\rVert$ & bridging exposure & centre-to-centre distance (mm); synthetic: spacing distribution; real: distance between segmented joint centroids \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\textbf{Baselines and runners. }get\_baselines returns six classifiers. The remaining five are logistic regression, an RBF-SVM \cite{ref12}, kNN, gradient boosting, and a random forest \cite{ref11}; all are scikit-learn estimators \cite{ref13} with fixed random states. Crucially, \textbf{all six methods share the identical stratified 7:3 split and the same seven-feature input}, so the comparison is fair. \textbf{The S3DA baseline \cite{ref6} is implemented in two forms.} (1) \emph{S3DA-rule} reproduces the original hand-tuned rule-based volume-threshold algorithm of Xu et al.\ \cite{ref6}: the solder volume of each joint is obtained by integral summation (here the voxel-count volume descriptor \texttt{vol}) and compared against two hand-set acceptance limits, $0.90$ and $1.10$, expressed as fractions of a nominal reference volume. The reference volume is calibrated solely from training-set feature statistics --- the median volume of the \emph{training} features --- and uses no class label; \textbf{it never accesses any test-set information or class labels.} The rule contains no trained parameters, so its decision is deterministic and identical for every seed. Because the published rule thresholds volume alone, it can only emit the labels \{good, insufficient, excessive\}: bridging and collapse are not volume defects and are never predicted by it. \DIFaddbegin \textbf{\DIFadd{The rule is therefore a }\emph{\DIFadd{partial-task}} \DIFadd{(traditional rule-based) baseline rather than a five-class classifier, and this is how we treat it throughout.}} \DIFadd{Its macro-averaged scores in Table~\ref{tab:baseline} are computed over all five classes exactly as published: since the rule can never emit bridging or collapse, the recall of those two classes is identically zero and they enter the macro recall as zeros; macro precision is averaged over the same five labels with zero division set to zero, so the two unsupported classes also enter the macro precision as zeros. No sample is dropped and no label is relabelled --- the rule simply cannot score on the two classes it does not model. To additionally provide a like-for-like comparison, we repeated the whole protocol on a }\emph{\DIFadd{three-class sub-task}} \DIFadd{(good / insufficient / excessive only) in which all six methods are retrained on the identical reduced label set with the identical stratified 7:3 split (Table~\ref{tab:threeclass}); there the rule and the learned classifiers compete on exactly the same task, and the gap between them can be read without the partial-task caveat. }\DIFaddend \textbf{All S3DA numbers reported in this paper (Tables~\ref{tab:baseline}, \ref{tab:noise} and \ref{tab:defect}) are produced by this original hand-crafted rule implementation.} (2) A \emph{learned tree proxy} --- a shallow decision tree (max\_depth $=6$) trained on all seven features, whose learned splits are dominated by the voxel-volume descriptor and whose decision threshold is therefore learned from the training split (not hand-crafted) --- is additionally shipped in the code repository (\texttt{get\_s3da\_tree\_proxy}) \textbf{for reference only}; it is not used for any number in this manuscript. A sensitivity sweep of the two hand-set limits over five seeds is provided in \texttt{examples/s3da\_threshold\_sensitivity.py}, so readers can verify that the reported rule accuracy is not an artefact of tuned constants: over limits $(0.70,1.30)$, $(0.80,1.20)$, $(0.85,1.15)$, $(0.90,1.10)$ and $(0.95,1.05)$ the rule's mean accuracy ranges from 0.3163 to 0.5632, i.e.\ \DIFdelbegin \DIFdel{the }\DIFdelend \DIFaddbegin \DIFadd{in the five-class task the }\DIFaddend qualitative conclusion that the rule trails every learned method by a wide margin holds over the whole sweep and is not sensitive to the particular limits chosen \DIFaddbegin \DIFadd{(on the three-class sub-task the rule is far stronger and nearly competitive --- see Table~\ref{tab:threeclass})}\DIFaddend . run\_comparison(X, y) evaluates all six under a stratified 7:3 split with 5-fold CV, returning accuracy, macro precision, recall and F1, and CV accuracy; run\_ablation(X, y) does leave-one-feature-out and single-feature analysis anchored on the random forest (Table~\ref{tab:baseline}, B6) to isolate the contribution of each feature descriptor. Both export CSV and LaTeX, run\_comparison also renders the best model's confusion matrix, and \texttt{python examples/run\_benchmark.py} reproduces the full benchmark.
+
+\textbf{Validity guarantees. }Every cloud is resampled to exactly $n_{\mathrm{points}}$ points, preventing sampling-density leakage, ensuring volumetric features reflect geometry rather than point-sampling density. All randomness derives from one independent \texttt{RandomState} created at construction (not NumPy's global seed), so a given seed yields point-wise identical clouds, features, and tables --- asserted by the test suite. There is no compiled code, GPU, or network access at runtime. The package is tested on Python 3.13 with the exact dependency versions pinned in \texttt{requirements.txt} (scikit-learn 1.9.0, NumPy 2.5.2, pandas 3.0.6, SciPy 1.18.0, Matplotlib 3.11.1); the released code (v0.1.3 on GitHub, archived on Zenodo under the concept DOI) reproduces every table and figure bit-for-bit. For users who cannot recreate the host environment, the repository also ships a \texttt{Dockerfile} that builds a pinned Python 3.13 image from \texttt{requirements.txt} and runs the benchmark with a single \texttt{docker run} command. The real-data integration point \texttt{load\_dataset} is documented and covered by a unit test that runs the full pipeline on arbitrary user-supplied \texttt{X, y}.
+\section{Illustrative examples}
+\subsection{Quickstart}
+Install the package and its dependencies first with \texttt{pip install -e .} (requires Python $\ge$ 3.8); the API below corresponds to version v0.1.3 and may change in later releases. The following end-to-end example generates a dataset, extracts features, and runs both experiments in eight lines:
+{\footnotesize
+\begin{verbatim}
+from solderbench import (SolderJointGenerator, extract_features,
+get_baselines, run_comparison, run_ablation)
+# generate 1250 joints (5 classes x 250) at seed 42
+gen = SolderJointGenerator(n_points=1500, noise=0.005, seed=42)
+clouds, labels = gen.generate(n_per_class=250)   # 5 classes x 250 joints
+X, y = gen.to_features(clouds, labels)           # 7-feature matrix + labels
+results = run_comparison(X, y)   # 6 methods x Acc/P/R/F1 + 5-fold CV
+print(results[["no", "name", "Accuracy", "F1"]])
+abl = run_ablation(X, y)         # leave-one-out + single-feature dF1
+print(abl.head(8))
+\end{verbatim}
+}
+\subsection{Benchmark comparison}
+\texttt{examples/run\_benchmark.py} produces the benchmark snapshot reported in Table~\ref{tab:baseline}. To establish reliability we repeat the full comparison on \textbf{five independent random seeds} (42, 123, 456, 789, 1011); the table reports the mean $\pm$ std of each metric across seeds. The seed-42 run (1250 samples, 5 classes $\times$ 250 joints, 1500 points per cloud, stratified 7:3 split, 5-fold CV on the training set) yields the single-run snapshot cited elsewhere (RF accuracy 0.9440, macro-$F_1$ 0.9439).
+\begin{table}[htbp]
+\centering
+\caption{Baseline comparison across five independent random seeds (mean $\pm$ std; 1250 samples per seed, stratified 7:3 split, 5-fold CV on the training set). Best mean test metric in bold.}
+\label{tab:baseline}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{No.} & \textbf{Method} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{$F_1$} & \textbf{CV} \\
+\midrule
+B1 & S3DA (vol.\ rule) & 0.5632$\pm$0.0091 & 0.4245$\pm$0.0069 & 0.5632$\pm$0.0091 & 0.4636$\pm$0.0075 & 0.5675$\pm$0.0376 \\
+B2 & Logistic Regression & 0.9579$\pm$0.0114 & 0.9588$\pm$0.0105 & 0.9579$\pm$0.0114 & 0.9578$\pm$0.0114 & 0.9625$\pm$0.0157 \\
+B3 & SVM (RBF) & 0.9611$\pm$0.0119 & 0.9616$\pm$0.0119 & 0.9611$\pm$0.0119 & 0.9610$\pm$0.0119 & 0.9696$\pm$0.0115 \\
+B4 & KNN & 0.9253$\pm$0.0178 & 0.9272$\pm$0.0184 & 0.9253$\pm$0.0178 & 0.9249$\pm$0.0184 & 0.9239$\pm$0.0176 \\
+B5 & GradientBoosting & 0.9477$\pm$0.0078 & 0.9491$\pm$0.0079 & 0.9477$\pm$0.0078 & 0.9476$\pm$0.0079 & 0.9557$\pm$0.0140 \\
+\textbf{B6} & \textbf{RandomForest} & \textbf{0.9531$\pm$0.0115} & \textbf{0.9538$\pm$0.0116} & \textbf{0.9531$\pm$0.0115} & \textbf{0.9530$\pm$0.0115} & 0.9650$\pm$0.0127 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Three observations follow. First, the original rule-based S3DA (B1) attains a mean accuracy of 0.5632 across seeds (0.5600 at seed 42). This is far above the 0.20 chance level of the five-class task, confirming that solder volume carries genuine signal for the volumetric defects --- exactly the physics the generator encodes --- but it also falls far below every learning-based method. The reason is structural rather than a defect of the implementation: the published rule thresholds volume alone, so its recall on bridging and collapse is exactly zero, and its macro precision (0.4245) is penalised by the two classes it can never emit. Solder volume alone is therefore necessary but not sufficient for the full five-class task, which is precisely the gap Solderbench is designed to expose. Second, every learning-based method improves on the rule by a wide margin: even the weakest of them, kNN at 0.9253, exceeds the rule by more than 0.36 accuracy, i.e.\ by many times the inter-seed standard deviation, so no learning-based method is statistically tied with the rule. The random forest attains the best mean test accuracy (0.9531) and macro-$F_1$ (0.9530). Third, the random forest edges gradient boosting by only 0.0053 accuracy on average across seeds, while the inter-seed standard deviation of that gap (0.0065) \emph{exceeds} the mean gap; the two are therefore statistically tied (i.e., the observed accuracy gap is smaller than the inter-seed standard deviation), and we do not claim RF strictly outperforms GB. Finally, test-set and cross-validation rankings do not fully coincide: the RBF SVM has the highest mean CV accuracy (0.9696) yet a lower held-out test accuracy (0.9611). This gap is consistent with mild overfitting but may also reflect variance of the particular held-out splits, which is exactly why Solderbench reports both protocols and why users must trust the independent test set rather than cross-validation alone.
+
+\DIFaddbegin 
+
+\begin{table}[htbp]
+\centering
+\caption{\DIFaddFL{Like-for-like three-class sub-task (good / insufficient / excessive only; bridging and collapse samples removed from training and test) over five independent seeds, mean $\pm$ std. All six methods are retrained under the identical stratified 7:3 split, so the partial-task S3DA rule is compared on exactly the part of the label space it can represent.}}
+\label{tab:threeclass}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{No.} & \textbf{Method} & \textbf{Accuracy} & \textbf{macro-$F_1$} \\
+\midrule
+B1 & S3DA (vol.\ rule) & 0.9396$\pm$0.0174 & 0.9399$\pm$0.0170 \\
+B2 & Logistic Regression & 0.9636$\pm$0.0096 & 0.9636$\pm$0.0096 \\
+B3 & SVM (RBF) & 0.9680$\pm$0.0101 & 0.9680$\pm$0.0101 \\
+B4 & KNN & 0.9618$\pm$0.0092 & 0.9618$\pm$0.0092 \\
+B5 & GradientBoosting & 0.9671$\pm$0.0051 & 0.9671$\pm$0.0050 \\
+\textbf{B6} & \textbf{RandomForest (Ours)} & \textbf{0.9716$\pm$0.0092} & \textbf{0.9716$\pm$0.0092} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\DIFadd{A like-for-like reading is given by this sub-task. There the S3DA rule reaches 0.9396 $\pm$ 0.0174 accuracy --- it is a genuinely strong volumetric baseline, and the best learned method improves on it by only 0.032 (RF 0.9716 $\pm$ 0.0092), i.e.\ by just under two inter-seed standard deviations of the rule (0.0174). In the five-class task the same rule trails by about 0.36. The difference is }\emph{\DIFadd{structural}}\DIFadd{, not a weakness of the rule's volume criterion: it arises because the rule can express only three of the five labels, and the five-class macro average charges it zero on the two classes it cannot emit. The five-class row in Table~\ref{tab:baseline} must therefore be read as the score of a partial-task baseline under a full-task macro average, not as evidence that volume thresholds carry little signal. Both numbers are reported so that the reader can see the effect of the label space explicitly.
+
+}
+
+\DIFaddend Figure~\ref{fig:cm} shows the confusion matrix of the random forest on the held-out test set (375 samples, 21 misclassified). Bridging is perfectly separated (75/75), because the \texttt{min\_dist} feature exposes the abnormally small inter-joint distance by construction. All 21 errors stay within the \{good, insufficient, collapse\} triad: collapse loses 4 samples to good and 6 to insufficient, and gains 3 good samples misclassified as collapse; good and insufficient exchange 2 samples each way, and insufficient loses a further 4 samples to collapse. The overall error therefore remains between collapse and the good and insufficient classes, because a shallow dent alters the height distribution only subtly --- precisely why \texttt{h\_var} --- the most informative descriptor in the ablation (Table~\ref{tab:loo}) --- is needed to separate it; this mirrors the hard case reported for real 3D inspection systems \cite{ref6,ref7}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.34\textwidth]{fig1.png}
+\caption{Confusion matrix for the Random Forest (B6) on the held-out test set (375 samples, seed = 42); the main confusion lies between collapse and the good and insufficient classes, while excessive solder incurs no test errors.}
+\label{fig:cm}
+\end{figure}
+
+\subsection{Representative samples, robustness, and physical validity}
+Figure~\ref{fig:samples} shows one representative synthetic point cloud per defect class (seed 42, 1500 points each). The generator is a parametric geometric model: every entry in Table~\ref{tab:params} has a physical interpretation --- the nominal joint radius $a$ and height $c$ set the joint scale in mm, \texttt{noise} is the sensor measurement standard deviation $\sigma$, and the shrinkage / inflation / bridging / collapse ranges express each defect as a controlled, physically meaningful deviation from the nominal geometry. This makes the benchmark's class difficulty directly tunable (widening the overlap ranges makes classes harder) and the defects interpretable, even though the clouds are not fitted to production scans.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{sample_clouds.png}
+\caption{Representative synthetic point clouds, one per defect class (seed 42, 1500 points each; axes in mm). Good and insufficient differ mainly in scale; excessive adds a bump; bridging shows a low bridge to the neighbour; collapse shows a top dent.}
+\label{fig:samples}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{noise_effect.png}
+\caption{Effect of sensor noise on a nominal (good) joint: as $\sigma$ grows the cloud becomes progressively rougher, degrading classifier accuracy (see Table~\ref{tab:noise}).}
+\label{fig:noise}
+\end{figure}
+
+To verify that the reported ranking is not an artefact of a single configuration, we repeat the full comparison under varying sensor noise and defect-strength settings\DIFdelbegin \DIFdel{(seed 42)}\DIFdelend \DIFaddbegin \DIFadd{, now over the same five independent seeds}\DIFaddend . Table~\ref{tab:noise} varies the noise std.\ $\sigma$ over five levels $\sigma\in\{0.005,\allowbreak 0.01,\allowbreak 0.02,\allowbreak 0.05,\allowbreak 0.10\}$ \DIFaddbegin \DIFadd{(Figure~\ref{fig:noise} shows the corresponding change in one nominal cloud)}\DIFaddend ; accuracy falls monotonically and gracefully \DIFdelbegin \DIFdel{(RF 0.9440 }\DIFdelend \DIFaddbegin \DIFadd{for every method (RF 0.9531 }\DIFaddend $\to$ \DIFdelbegin \DIFdel{0.7467)while the relative }\DIFdelend \DIFaddbegin \DIFadd{0.7696), while the S3DA rule degrades from 0.5632 to 0.2000, i.e.\ it reaches the 0.20 chance level once noise swamps the volume signal. The }\DIFaddend ordering of methods is preserved \DIFdelbegin \DIFdel{, confirming }\DIFdelend \DIFaddbegin \DIFadd{at every noise level: the span of Table~\ref{tab:noise} always has the rule at its lower end and a learned method at its upper end, so }\DIFaddend the benchmark is robust to sensor quality. Table~\ref{tab:defect} varies the class-overlap ranges: narrowing them (an easier task) raises RF accuracy to \DIFdelbegin \DIFdel{0.9653}\DIFdelend \DIFaddbegin \DIFadd{0.9680 $\pm$ 0.0065}\DIFaddend , whereas widening them \DIFdelbegin \DIFdel{keeps RF at 0.9440 }\DIFdelend \DIFaddbegin \DIFadd{lowers it to 0.9472 $\pm$ 0.0091 --- only 0.006 below the default, i.e.\ within one inter-seed standard deviation --- }\DIFaddend because the seven geometric features remain discriminative even under wide overlap\DIFdelbegin \DIFdel{--- i.e., difficulty is controllable in the easy direction and the features are robust to aggressive overlap}\DIFdelend \DIFaddbegin \DIFadd{. Difficulty is therefore controllable in both directions, although the wide setting remains a solvable task rather than a saturated one}\DIFaddend . Together these ablations show the conclusions hold across a range of physically meaningful generator settings \DIFaddbegin \DIFadd{and across seeds}\DIFaddend .
+
+\begin{table}[htbp]
+\centering
+\caption{Robustness to sensor noise \DIFaddbeginFL \DIFaddFL{over five independent seeds}\DIFaddendFL . Accuracy of the random forest (B6) \DIFdelbeginFL \DIFdelFL{, }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{and }\DIFaddendFL the S3DA rule (B1) \DIFdelbeginFL \DIFdelFL{and }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{given as mean $\pm$ std, the five-seed mean of }\DIFaddendFL gradient boosting (B5), and the \DIFaddbeginFL \DIFaddFL{mean }\DIFaddendFL span \DIFdelbeginFL \DIFdelFL{of }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{over }\DIFaddendFL all six methods, as a function of the Gaussian noise std.\ $\sigma$ (\DIFdelbeginFL \DIFdelFL{seed 42}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{mm}\DIFaddendFL ).}
+\label{tab:noise}
+\begin{tabular}{lcccc}
+\toprule
+$\sigma$ & RF Acc. & S3DA Acc. & GB Acc. & \DIFdelbeginFL \DIFdelFL{Span}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Mean span}\DIFaddendFL $_{\mathrm{acc}}$ \\
+\midrule
+0.005 & \DIFdelbeginFL \DIFdelFL{0.9440 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9531$\pm$0.0115 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5600 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5632$\pm$0.0091 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.9413 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9477 }\DIFaddendFL & [\DIFdelbeginFL \DIFdelFL{0.5600, 0.9440}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5632, 0.9621}\DIFaddendFL ] \\
+0.010 & \DIFdelbeginFL \DIFdelFL{0.9360 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9515$\pm$0.0122 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5360 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5472$\pm$0.0120 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.9307 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9387 }\DIFaddendFL & [\DIFdelbeginFL \DIFdelFL{0.5360, 0.9387}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5472, 0.9595}\DIFaddendFL ] \\
+0.020 & \DIFdelbeginFL \DIFdelFL{0.9173 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9392$\pm$0.0168 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.4800 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.4869$\pm$0.0046 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.9120 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9333 }\DIFaddendFL & [\DIFdelbeginFL \DIFdelFL{0.4800, 0.9307}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.4869, 0.9477}\DIFaddendFL ] \\
+0.050 & \DIFdelbeginFL \DIFdelFL{0.8640 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.8773$\pm$0.0103 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.2640 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.2949$\pm$0.0169 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.8560 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.8715 }\DIFaddendFL & [\DIFdelbeginFL \DIFdelFL{0.2640, 0.8827}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.2949, 0.8912}\DIFaddendFL ] \\
+0.100 & \DIFdelbeginFL \DIFdelFL{0.7467 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.7696$\pm$0.0142 }\DIFaddendFL & 0.2000\DIFaddbeginFL \DIFaddFL{$\pm$0.0000 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.7307 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.7621 }\DIFaddendFL & [0.2000, \DIFdelbeginFL \DIFdelFL{0.7547}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.7893}\DIFaddendFL ] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Robustness to defect-strength / class-overlap configuration \DIFaddbeginFL \DIFaddFL{over five independent seeds (mean $\pm$ std)}\DIFaddendFL . RF accuracy and \DIFaddbeginFL \DIFaddFL{macro-$F_1$, }\DIFaddendFL the \DIFaddbeginFL \DIFaddFL{S3DA rule accuracy and the }\DIFaddendFL worst-method accuracy under a narrow (easier), default \DIFdelbeginFL \DIFdelFL{, }\DIFdelendFL and wide (harder) overlap of the class parameter ranges\DIFdelbeginFL \DIFdelFL{(seed 42)}\DIFdelendFL .}
+\label{tab:defect}
+\DIFdelbeginFL %DIFDELCMD < \begin{tabular}{lccc}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular}{lcccc}
+\toprule
+Configuration & RF Acc. & \DIFaddbeginFL \DIFaddFL{RF macro-$F_1$ }& \DIFaddendFL S3DA Acc. & Min acc. \\
+\midrule
+narrow (easier) & \DIFdelbeginFL \DIFdelFL{0.9653 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9680$\pm$0.0065 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5760 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9681 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5760 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5792 }& \DIFaddFL{0.5792 }\DIFaddendFL \\
+default & \DIFdelbeginFL \DIFdelFL{0.9440 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9531$\pm$0.0115 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5600 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9530 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5600 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5632 }& \DIFaddFL{0.5632 }\DIFaddendFL \\
+wide (harder) & \DIFdelbeginFL \DIFdelFL{0.9440 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9472$\pm$0.0091 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5173 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9471 }\DIFaddendFL & \DIFdelbeginFL \DIFdelFL{0.5173 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5253 }& \DIFaddFL{0.5253 }\DIFaddendFL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DIFaddbegin \textbf{\DIFadd{What the benchmark establishes, and what it does not: interpolation, not generalization.}} \DIFadd{All experiments above train and test on clouds drawn from the same generator configuration, so what they measure is }\emph{\DIFadd{interpolation}} \DIFadd{inside the parameter distributions defined by Table~\ref{tab:params}. To make this boundary quantitative rather than merely declared, we trained a random forest on the default configuration and evaluated it, }\emph{\DIFadd{without retraining}}\DIFadd{, on independent 1250-cloud sets drawn from shifted configurations (Table~\ref{tab:ood}). Three regimes appear. (i)~Widening the defect-strength ranges costs only 0.009 accuracy (0.9531 $\to$ 0.9445), because the descriptors remain valid inside the widened ranges. (ii)~Sensor noise degrades the classifier steeply but continuously --- 0.9531 at $\sigma=0.005$ mm, $0.5395\pm0.0178$ at $\sigma=0.02$ mm, $0.2515\pm0.0194$ at $\sigma=0.03$ mm, and a constant predictor from $\sigma=0.05$ mm onwards ($0.2000$, macro-$F_1=0.0667=(1/3)/5$, all 1250 clouds labelled }\emph{\DIFadd{excessive}}\DIFadd{) --- yet the information is still in the data: retraining the same model at $\sigma=0.02$ and $0.05$ mm recovers 0.9392 and 0.8773 (Table~\ref{tab:noise}), so the drop is a calibration failure rather than an information loss, and the seven descriptors are calibrated to a noise level rather than invariant to it. (iii)~A 25\,\% joint-scale change costs 0.278 (0.9531 $\to$ 0.6750), because the absolute-scale descriptors (}\texttt{\DIFadd{vol}}\DIFadd{, }\texttt{\DIFadd{area}}\DIFadd{, }\texttt{\DIFadd{max\_h}}\DIFadd{) leave the trained manifold (mean }\texttt{\DIFadd{area}} \DIFadd{grows by a factor of 1.50 and mean }\texttt{\DIFadd{max\_h}} \DIFadd{by 1.24). The collapse at $\sigma=0.05$ mm is measurable rather than conjectural: the surface descriptors inflate by factors of 2.99 (}\texttt{\DIFadd{area}}\DIFadd{), 2.69 (}\texttt{\DIFadd{h\_var}}\DIFadd{) and 1.98 (}\texttt{\DIFadd{max\_h}}\DIFadd{) while the compactness ratios collapse to 0.33 (}\texttt{\DIFadd{vol\_area\_ratio}}\DIFadd{) and 0.15 (}\texttt{\DIFadd{convex\_vol\_ratio}}\DIFadd{), so 84\,\% of the clouds exceed the training 99th percentile on }\texttt{\DIFadd{area}} \DIFadd{and the whole set leaves the trained feature box in several dimensions at once. No real production scan is used anywhere in this manuscript: the package contains no acquisition, segmentation or registration code (see \S\ref{sec:arch}), and no experiment reported here uses data other than the generator output. }\textbf{\DIFadd{Solderbench is therefore an interpolation benchmark, and we claim nothing about generalization to unseen geometric parameter ranges or to real production scans.}}
+
+\begin{table}[htbp]
+\centering
+\caption{\DIFaddFL{Out-of-distribution probe. A RandomForest trained on the in-distribution split ($\sigma=0.005$ mm, default defect ranges) is evaluated }\emph{\DIFaddFL{without retraining}} \DIFaddFL{on independent 1250-cloud sets drawn from shifted configurations; five seeds, mean $\pm$ std. Sensor noise is varied over four levels so that the degradation is visible as a gradient rather than a single jump; at $\sigma=0.05$ and $0.10$ mm the forest is a constant predictor (every cloud labelled }\emph{\DIFaddFL{excessive}}\DIFaddFL{), hence accuracy $=1/5$ and macro-$F_1=(1/3)/5$.}}
+\label{tab:ood}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Test configuration} (training only on in-distribution) & \textbf{Accuracy} & \textbf{macro-$F_1$} \\
+\midrule
+in-distribution (held-out 30\,\%) & 0.9531$\pm$0.0115 & 0.9530$\pm$0.0115 \\
+wider defect-strength ranges & 0.9445$\pm$0.0052 & 0.9445$\pm$0.0051 \\
+sensor noise $\sigma=0.02$ mm & 0.5395$\pm$0.0178 & 0.4704$\pm$0.0308 \\
+sensor noise $\sigma=0.03$ mm & 0.2515$\pm$0.0194 & 0.1541$\pm$0.0285 \\
+sensor noise $\sigma=0.05$ mm & 0.2000$\pm$0.0000 & 0.0667$\pm$0.0000 \\
+sensor noise $\sigma=0.10$ mm & 0.2000$\pm$0.0000 & 0.0667$\pm$0.0000 \\
+joint scale $+25$\,\% & 0.6750$\pm$0.0139 & 0.6702$\pm$0.0136 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\DIFaddend \subsection{Feature ablation}
+Table~\ref{tab:loo} reports the leave-one-feature-out (LOO) ablation for the random forest\DIFaddbegin \DIFadd{, averaged over the same five independent seeds }\DIFaddend (full-model macro-$F_1$ = \DIFaddbegin \DIFadd{0.9530 $\pm$ 0.0129; }\DIFaddend 0.9439 \DIFaddbegin \DIFadd{at seed 42}\DIFaddend ).
+\begin{table}[htbp]
+\centering
+\caption{Leave-one-feature-out ablation of the RandomForest model \DIFaddbeginFL \DIFaddFL{over five independent seeds }\DIFaddendFL (macro-$F_1$\DIFaddbeginFL \DIFaddFL{, mean $\pm$ std}\DIFaddendFL ; full model \DIFdelbeginFL \DIFdelFL{= 0.9439}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.9530$\pm$0.0129}\DIFaddendFL ). \DIFaddbeginFL \DIFaddFL{$\Delta F_1$ is the mean change relative to the full model on the same seed.}\DIFaddendFL }
+\DIFdelbeginFL %DIFDELCMD < \label{tab:loo}
+%DIFDELCMD < \begin{tabular}{lp{0.22\linewidth}p{0.50\linewidth}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < %%%
+\textbf{\DIFdelFL{Removed feature}} %DIFAUXCMD
+%DIFDELCMD < & %%%
+\textbf{\DIFdelFL{$\Delta F_1$ vs. full-model $F_1$}} %DIFAUXCMD
+%DIFDELCMD < & %%%
+\textbf{\DIFdelFL{Interpretation}} %DIFAUXCMD
+%DIFDELCMD < \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < %%%
+\DIFdelFL{h\_var }%DIFDELCMD < & %%%
+\DIFdelFL{-0.0459 }%DIFDELCMD < & %%%
+\DIFdelFL{Most informative: collapse dents and excessive bumps reshape the height distribution }%DIFDELCMD < \\
+%DIFDELCMD < %%%
+\DIFdelFL{vol\_area\_ratio }%DIFDELCMD < & %%%
+\DIFdelFL{-0.0105 }%DIFDELCMD < & %%%
+\DIFdelFL{Compactness cue separating volumetric defects from nominal joints }%DIFDELCMD < \\
+%DIFDELCMD < %%%
+\DIFdelFL{min\_dist }%DIFDELCMD < & %%%
+\DIFdelFL{-0.0054 }%DIFDELCMD < & %%%
+\DIFdelFL{Small overall cost because bridging is nearly separable already }%DIFDELCMD < \\
+%DIFDELCMD < %%%
+\DIFdelFL{area }%DIFDELCMD < & %%%
+\DIFdelFL{-0.0052 }%DIFDELCMD < & %%%
+\DIFdelFL{Correlated with vol; adds modest independent signal }%DIFDELCMD < \\
+%DIFDELCMD < %%%
+\DIFdelFL{convex\_vol\_ratio }%DIFDELCMD < & %%%
+\DIFdelFL{-0.0025 }%DIFDELCMD < & %%%
+\DIFdelFL{Irregularity cue; partially redundant with h\_var }%DIFDELCMD < \\
+%DIFDELCMD < %%%
+\DIFdelFL{vol }%DIFDELCMD < & %%%
+\DIFdelFL{+0.0026 }%DIFDELCMD < & %%%
+\DIFdelFL{Slightly redundant once ratios are present }%DIFDELCMD < \\
+%DIFDELCMD < %%%
+\DIFdelFL{max\_h }%DIFDELCMD < & %%%
+\DIFdelFL{0.0000 }%DIFDELCMD < & %%%
+\DIFdelFL{Fully redundant given h\_var and vol }%DIFDELCMD < \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{tab:loo}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccp{0.38\linewidth}}
+\toprule
+\textbf{Removed feature} & \textbf{$\Delta F_1$} & \textbf{$F_1$ without it} & \textbf{Interpretation} \\
+\midrule
+h\_var & -0.0274$\pm$0.0125 & 0.9255$\pm$0.0178 & Most informative: collapse dents and insufficient shrinkage shift the height distribution \\
+min\_dist & -0.0031$\pm$0.0133 & 0.9499$\pm$0.0121 & Small overall cost because bridging is nearly separable already \\
+vol\_area\_ratio & -0.0021$\pm$0.0051 & 0.9508$\pm$0.0158 & Compactness cue separating volumetric defects from nominal joints \\
+area & -0.0015$\pm$0.0052 & 0.9514$\pm$0.0119 & Correlated with vol; adds modest independent signal \\
+vol & +0.0000$\pm$0.0033 & 0.9530$\pm$0.0128 & Redundant once the ratio descriptors are present \\
+convex\_vol\_ratio & +0.0006$\pm$0.0051 & 0.9536$\pm$0.0117 & Irregularity cue; partly redundant with h\_var \\
+max\_h & +0.0011$\pm$0.0058 & 0.9541$\pm$0.0114 & Fully redundant given h\_var and vol \\
+\bottomrule
+\end{tabular}}
+\DIFaddendFL \end{table}
+The ablation has a clean physical reading. Height variance (\texttt{h\_var}) is the single most valuable descriptor\DIFdelbegin \DIFdel{because the most error-prone defects }\DIFdelend \DIFaddbegin \DIFadd{: removing it costs 0.0274 macro-$F_1$, more than twice the inter-seed standard deviation of the full model (0.0129), whereas every other removal changes macro-$F_1$ by at most 0.0031 }\DIFaddend --- \DIFaddbegin \DIFadd{i.e.\ far less than one inter-seed standard deviation --- so no other descriptor is individually indispensable. The reason is that the two genuinely confusable defects are }\DIFaddend collapse (a dent) and insufficient solder (shrinkage)\DIFdelbegin \DIFdel{--- primarily shift }\DIFdelend \DIFaddbegin \DIFadd{, and both act on }\DIFaddend the height distribution\DIFdelbegin \DIFdel{, whereas excessive solder (a }\DIFdelend \DIFaddbegin \DIFadd{; }\texttt{\DIFadd{h\_var}} \DIFadd{is what separates collapse from good and insufficient. Excessive solder is a different case: it is a }\DIFaddend pronounced volume inflation \DIFdelbegin \DIFdel{) }\DIFdelend \DIFaddbegin \DIFadd{with a distinctive bump, it }\DIFaddend is in fact well separated, \DIFdelbegin \DIFdel{with zero test errors in }\DIFdelend \DIFaddbegin \DIFadd{and }\DIFaddend Figure~\ref{fig:cm} \DIFdelbegin \DIFdel{because its volume signature is large and distinctive. Volume-only cues therefore saturate for the volumetric defects but miss the subtle height changes that distinguish collapse from good/insufficient}\DIFdelend \DIFaddbegin \DIFadd{records zero test errors for it, so its separability rests on volume and shape rather than on height spread --- consistent with the observation that collapsing or shrinking a joint changes its height distribution while inflating it does not}\DIFaddend .
+Single-feature runs \DIFdelbegin \DIFdel{corroborate this}\DIFdelend \DIFaddbegin \DIFadd{(Table~\ref{tab:single}) corroborate the picture and are also five-seed averages}\DIFaddend : the strongest single feature is \texttt{convex\_vol\_ratio} (\DIFdelbegin \DIFdel{$\text{macro-}F_1=0.6412$}\DIFdelend \DIFaddbegin \DIFadd{$\text{macro-}F_1=0.6728\pm0.0281$}\DIFaddend ), which captures shape irregularity common to several defect types, \DIFdelbegin \DIFdel{while }\DIFdelend \DIFaddbegin \DIFadd{followed by }\texttt{\DIFadd{area}} \DIFadd{(0.6341$\pm$0.0222); }\DIFaddend the weakest is \texttt{min\_dist} (\DIFdelbegin \DIFdel{$\text{macro-}F_1=0.3616$}\DIFdelend \DIFaddbegin \DIFadd{$\text{macro-}F_1=0.3846\pm0.0171$}\DIFaddend ), which is highly informative for bridging but carries no signal for the other four classes. The near-zero or positive deltas for \texttt{vol} and \texttt{max\_h} indicate information redundancy rather than irrelevance: both are strongly correlated with the ratio features. Volume alone is in fact a useful but insufficient single cue --- it underpins the industrial S3DA rule (B1), which thresholds volume only and reaches 0.5600 accuracy at seed 42 (0.5632 $\pm$ 0.0091 across seeds), i.e.\ well above chance but far below every learned model. Removing \texttt{vol} \DIFdelbegin \DIFdel{slightly increases }\DIFdelend \DIFaddbegin \DIFadd{changes }\DIFaddend macro-$F_1$ \DIFdelbegin \DIFdel{within small numerical fluctuations; this is purely a statistical artifact given that }\DIFdelend \DIFaddbegin \DIFadd{by 0.0000 $\pm$ 0.0033, i.e.\ not at all within seed noise, because }\DIFaddend volume information is already encoded \DIFdelbegin \DIFdel{within }\DIFdelend \DIFaddbegin \DIFadd{in the }\DIFaddend ratio-based descriptors.
+\begin{table}[htbp]
+\centering
+\caption{\DIFdelbeginFL \DIFdelFL{Selected representative single-feature }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Single-feature }\DIFaddendFL macro-$F_1$ scores \DIFdelbeginFL \DIFdelFL{(}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{of the }\DIFaddendFL RandomForest \DIFaddbeginFL \DIFaddFL{model over five independent seeds (mean $\pm$ std}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{seed = 42}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{sorted}\DIFaddendFL ). Full results are programmatically exported by run\_ablation.}
+\label{tab:single}
+\begin{tabular}{lc}
+\toprule
+\textbf{Single feature} & \textbf{macro-$F_1$} \\
+\midrule
+\texttt{\DIFaddbeginFL \DIFaddFL{convex\_}\DIFaddendFL vol\DIFaddbeginFL \DIFaddFL{\_ratio}\DIFaddendFL } & \DIFdelbeginFL \DIFdelFL{0.5494 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.6728$\pm$0.0281 }\DIFaddendFL \\
+\texttt{\DIFdelbeginFL \DIFdelFL{max\_h}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{area}\DIFaddendFL }              & \DIFdelbeginFL \DIFdelFL{0.5473 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.6341$\pm$0.0222 }\DIFaddendFL \\
+\texttt{\DIFdelbeginFL \DIFdelFL{h}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{vol}\DIFaddendFL \_\DIFdelbeginFL \DIFdelFL{var}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{area\_ratio}\DIFaddendFL }   & \DIFdelbeginFL \DIFdelFL{0.5808 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.6153$\pm$0.0292 }\DIFaddendFL \\
+\texttt{\DIFdelbeginFL \DIFdelFL{area}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{max\_h}\DIFaddendFL }            & \DIFdelbeginFL \DIFdelFL{0.6409 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5989$\pm$0.0289 }\DIFaddendFL \\
+\texttt{\DIFdelbeginFL \DIFdelFL{vol}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{h}\DIFaddendFL \_\DIFdelbeginFL \DIFdelFL{area\_ratio}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{var}\DIFaddendFL }            & \DIFdelbeginFL \DIFdelFL{0.5794 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5912$\pm$0.0124 }\DIFaddendFL \\
+\texttt{\DIFdelbeginFL \DIFdelFL{convex\_}\DIFdelendFL vol\DIFdelbeginFL \DIFdelFL{\_ratio}\DIFdelendFL }               & \DIFdelbeginFL \DIFdelFL{0.6412 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.5750$\pm$0.0208 }\DIFaddendFL \\
+\texttt{min\_dist}         & \DIFdelbeginFL \DIFdelFL{0.3616 }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{0.3846$\pm$0.0171 }\DIFaddendFL \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Impact}
+Solderbench contributes to three communities. For inspection-algorithm research, it is the first public, reproducible 3D benchmark for solder-joint defect classification, replacing per-paper private datasets with a common task, protocol, and versioned reference numbers; new methods are ranked against six baselines with one command. For teaching, it is a self-contained geometric-ML case study that fits a short lab session and runs on any laptop, with each design decision doubling as a benchmark-methodology lesson. For reproducibility, seed-level determinism, a one-command script, machine-readable exports, a \texttt{codemeta.json} descriptor, and an MIT license make the software trivially citable, archivable, and reusable. The \DIFdelbegin \DIFdel{path }\DIFdelend \DIFaddbegin \DIFadd{interface }\DIFaddend to production data is \DIFdelbegin \DIFdel{short}\DIFdelend \DIFaddbegin \DIFadd{deliberately a single hook, but }\textbf{\DIFadd{the path from the benchmark to production data is not short}}\DIFadd{, and we no longer describe it as such}\DIFaddend : a user with a real 3D AOI camera \DIFdelbegin \DIFdel{replaces the body of }\texttt{\DIFdel{load\_dataset}} %DIFAUXCMD
+\DIFdel{--- or passes their own X, y --- with code that reads scans, segments joints, and calls }\DIFdelend \DIFaddbegin \DIFadd{must still write the scan-reading, joint-segmentation and pre-processing code that this package does not provide, must calibrate the features to their sensor, and must re-validate every conclusion on real scans. What the package guarantees is narrower and precise: once pre-segmented joint clouds (or a user-supplied }\DIFaddend \texttt{\DIFdelbegin \DIFdel{extract\_features}\DIFdelend \DIFaddbegin \DIFadd{X, y}\DIFaddend } \DIFdelbegin \DIFdel{; all downstream experiments run }\DIFdelend \DIFaddbegin \DIFadd{matrix) are supplied at }\texttt{\DIFadd{load\_dataset}}\DIFadd{, every downstream experiment runs }\DIFaddend unchanged. Beyond the classical-ML workflow, the generator's raw point clouds can be passed directly to external deep models (e.g., PointNet \cite{ref8,ref9}); Solderbench supports both scenarios\DIFaddbegin \DIFadd{, but neither is evidence of production readiness}\DIFaddend .
+\section{Limitations}
+We state the limitations of Solderbench honestly.
+The generator is a geometric model, not a physics simulator: it does not model wetting dynamics, surface tension, oxidation, or realistic sensor artifacts (occlusion, multi-path reflections, structured-light failure); class distributions are plausible and overlapping, not fitted to production data. \DIFdelbegin \DIFdel{Three scope limits }\DIFdelend \DIFaddbegin \DIFadd{Four scope limits and one reporting caveat }\DIFaddend remain. First, the five classes are idealized single-fault geometries --- compound defects (e.g., insufficient and collapsed together) are unsupported, although they occur on real-world production lines. Second, the clouds model only the individual joint, omitting substrate, pads, and pins, so board-level context is out of scope. Third, resampling every cloud to a fixed $n_{\mathrm{points}}$ simplifies real sensors, which return a variable point-count, and may alter the point-density distribution. \DIFdelbegin \DIFdel{Finally, }\DIFdelend \DIFaddbegin \DIFadd{Fourth, and decisive for how the numbers should be read, }\textbf{\DIFadd{every comparison reported here is an interpolation comparison inside the generator's parameter distributions}}\DIFadd{: training and test clouds share one configuration, so the results measure how well a method separates the classes the generator defines, not whether it transfers to unseen geometric parameter ranges or to real scans. Table~\ref{tab:ood} makes this explicit --- a model trained on the default configuration loses 0.278 accuracy when the joint scale changes by 25\,\%, drops to 0.5395 already at $\sigma=0.02$ mm, and becomes a constant predictor at $\sigma=0.05$ mm (all clouds labelled }\emph{\DIFadd{excessive}}\DIFadd{) --- and no real production scan is used anywhere in this work. Without retraining, no assertion about unseen parameter ranges or real scans is supported. Throughout, }\DIFaddend \textbf{all benchmark experiments reported in this manuscript are based exclusively on synthetic data}; the absolute accuracy values therefore cannot be directly transferred to industrial real-world inspection, and only the relative ordering of methods under a controlled, identical protocol should be read as a result. \DIFaddbegin \DIFadd{A fifth caveat concerns the baselines: S3DA is a }\emph{\DIFadd{partial-task}} \DIFadd{rule that models three of the five classes, so its five-class macro scores (Table~\ref{tab:baseline}) and its like-for-like three-class score (Table~\ref{tab:threeclass}) answer different questions and must not be conflated.
+}\DIFaddend \textbf{Consequently, Solderbench is suitable for algorithm prototyping, fair cross-method comparison, and descriptor-level analysis, but its metric values must not be read as predictions of real industrial AOI performance.} Synthetic validation cannot substitute for validation on real scans; the benchmark guarantees only that comparisons made on it are fair, controlled, and exactly reproducible --- a much-needed property currently missing from this research field.
+
+% Zenodo concept DOI 10.5281/zenodo.22959192 (resolves to latest, v0.1.3); v0.1.1 version DOI 10.5281/zenodo.22959193 kept for reference.
+\begin{sloppypar}\noindent\textbf{Data availability.} The Solderbench source code and all reproduction scripts are released under the MIT license and archived on Zenodo (concept doi:\url{10.5281/zenodo.22959192}, version doi:\url{10.5281/zenodo.22959193} for v0.1.1); the permanent GitHub repository is \url{https://github.com/wqinmin975/pcb}. The benchmark dataset is not stored as a fixed file but generated deterministically at runtime\DIFdelbegin \DIFdel{by running }\DIFdelend \DIFaddbegin \DIFadd{: }\DIFaddend \texttt{python examples/run\_benchmark.py} \DIFdelbegin \DIFdel{, which regenerates every table and figure in this paper}\DIFdelend \DIFaddbegin \DIFadd{regenerates the benchmark tables and figures, }\texttt{\DIFadd{python examples/run\_revision.py}} \DIFadd{the five-seed comparison and the two robustness tables, and }\texttt{\DIFadd{python examples/run\_r3\_revision.py}} \DIFadd{the five-seed feature ablation, the three-class sub-task and the out-of-distribution probe reported in this revision}\DIFaddend .\end{sloppypar}
+
+\section{Conclusions}
+We presented Solderbench, an open-source, pure-Python synthetic benchmark for 3D PCB solder-joint defect inspection with a parametric five-class generator, seed-level reproducibility, a seven-dimensional feature extractor, six baselines including the industrial S3DA rule \DIFaddbegin \DIFadd{(reported as a partial-task baseline)}\DIFaddend , and automated comparison and ablation runners. On the reference benchmark (1250 samples, seed 42) a random forest reaches 0.9440 accuracy and 0.9439 macro-$F_1$\DIFaddbegin \DIFadd{; across five seeds it averages 0.9531 $\pm$ 0.0115. The S3DA rule, which models only the three volumetric labels, scores 0.5632 $\pm$ 0.0091 under the five-class macro average but 0.9396 $\pm$ 0.0174 on a like-for-like three-class sub-task, which locates its deficit in the label space rather than in the volume criterion. All reported numbers are interpolation results inside the generator's parameter distributions; generalization to unseen parameter ranges or to production scans is explicitly not claimed}\DIFaddend . By removing the data-access barrier that fragments 3D solder-joint inspection, Solderbench makes development, comparison, and teaching open and reproducible. Future work: (i) fitting generator parameters to measured scans; (ii) adding sensor-artifact models; (iii) compound-defect taxonomy; (iv) real-data conversion scripts; (v) deep point-cloud model interfaces (e.g. PointNet, PointNet++); and (vi) preset difficulty templates.
+\section{Acknowledgements}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Computations were performed with the Solderbench toolkit (MIT license).
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Qinmin Wang:} Conceptualization, Methodology, Software, Writing -- original draft.
+\textbf{Zixin Wang:} Software, Validation, Data curation.
+\textbf{Hongyuan Wang:} Resources, Supervision.
+\textbf{Zongzhong Wang:} Writing -- review \& editing, Supervision, Project administration (Corresponding author).
+\setlength{\bibsep}{0pt}
+\begin{thebibliography}{17}\footnotesize
+\bibitem{ref1}Q. Ling, N.A.M. Isa, Printed circuit board defect detection methods based on image processing, machine learning and deep learning: A survey, IEEE Access 11 (2023) 15921-15944. https://doi.org/10.1109/ACCESS.2023.3245093
+\bibitem{ref2}Y. Zhou, M. Yuan, J. Zhang, G. Ding, S. Qin, Review of vision-based defect detection research and its perspectives for printed circuit board, Journal of Manufacturing Systems 70 (2023) 557-578. https://doi.org/10.1016/j.jmsy.2023.08.019
+\bibitem{ref3}M. Moganti, F. Ercal, Automatic PCB inspection systems, IEEE Potentials 14(3) (1995) 6-10. https://doi.org/10.1109/45.464686
+\bibitem{ref4}W. Dai, A. Mujeeb, M. Erdt, A. Sourin, Soldering defect detection in automatic optical inspection, Advanced Engineering Informatics 43 (2020) 101004. https://doi.org/10.1016/j.aei.2019.101004
+\bibitem{ref5}S. Tang, F. He, X. Huang, J. Yang, Online PCB defect detector on a new PCB defect dataset, arXiv preprint arXiv:1902.06197 (2019). https://doi.org/10.48550/arXiv.1902.06197
+\bibitem{ref6}Y. Xu, Z. Wang, J. Liang, Y. Zhang, J. Feng, W. Miao, J. Wang, G. Pu, S3DA: A 3D point cloud based PCB solder defect detection algorithm, in: S. Liu (Ed.), Software Fault Prevention, Verification, and Validation (SFPVV 2024), Lecture Notes in Computer Science, vol. 15393, Springer, 2025, pp. 115-130. https://doi.org/10.1007/978-981-96-1621-3\_8
+\bibitem{ref7}Q. Hu, K. Hao, B. Wei, H. Li, An efficient solder joint defects method for 3D point clouds with double-flow region attention network, Advanced Engineering Informatics 52 (2022) 101608. https://doi.org/10.1016/j.aei.2022.101608
+\bibitem{ref8}C.R. Qi, H. Su, K. Mo, L.J. Guibas, PointNet: Deep learning on point sets for 3D classification and segmentation, in: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, pp. 652-660. https://doi.org/10.1109/CVPR.2017.16
+\bibitem{ref9}C.R. Qi, L. Yi, H. Su, L.J. Guibas, PointNet++: Deep hierarchical feature learning on point sets in a metric space, in: Advances in Neural Information Processing Systems 30 (NeurIPS), 2017, pp. 5099-5108. https://proceedings.neurips.cc/paper/2017/hash/d8bf84be3800d12f74d8b05e9b89836f-Abstract.html
+\bibitem{ref10}Q.-Y. Zhou, J. Park, V. Koltun, Open3D: A modern library for 3D data processing, arXiv preprint arXiv:1801.09847 (2018). https://arxiv.org/abs/1801.09847
+\bibitem{ref11}L. Breiman, Random forests, Machine Learning 45(1) (2001) 5-32. https://doi.org/10.1023/A:1010933404324
+\bibitem{ref12}C. Cortes, V. Vapnik, Support-vector networks, Machine Learning 20(3) (1995) 273-297. https://doi.org/10.1007/BF00994018
+\bibitem{ref13}F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher, M. Perrot, E. Duchesnay, Scikit-learn: Machine learning in Python, Journal of Machine Learning Research 12 (2011) 2825-2830.
+\bibitem{ref14}C.R. Harris, K.J. Millman, S.J. van der Walt, R. Gommers, P. Virtanen, D. Cournapeau, E. Wieser, J. Taylor, S. Berg, N.J. Smith, et al., Array programming with NumPy, Nature 585 (2020) 357-362. https://doi.org/10.1038/s41586-020-2649-2
+\bibitem{ref15}P. Virtanen, R. Gommers, T.E. Oliphant, M. Haberland, T. Reddy, D. Cournapeau, E. Burovski, P. Peterson, W. Weckesser, J. Bright, et al., SciPy 1.0: Fundamental algorithms for scientific computing in Python, Nature Methods 17 (2020) 261-272. https://doi.org/10.1038/s41592-019-0686-2
+\bibitem{ref16}W. McKinney, Data structures for statistical computing in Python, in: Proceedings of the 9th Python in Science Conference, 2010, pp. 51-56. https://doi.org/10.25080/Majora-92bf1922-00a
+\bibitem{ref17}J.D. Hunter, Matplotlib: A 2D graphics environment, Computing in Science \& Engineering 9(3) (2007) 90-95. https://doi.org/10.1109/MCSE.2007.55
+\end{thebibliography}
+\end{document}
